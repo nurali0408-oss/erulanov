@@ -1,26 +1,28 @@
-public class Main{
-    public static void main(String[] args){
-        Product p1 = new Product("Keybord" , 700);
-        Product p2 = new Product("M", 300);
-        Product p3 =  new Product("Mouse",150);
+public class Main {
+    public static void main(String[] args) {
 
-        Supplier s1 = new Supplier("Asus");
+        Supplier samsung = new Supplier("S1", "Samsung");
+        Supplier nestle = new Supplier("S2", "Nestle");
 
-        Inventory i1 = new Inventory(p1,s1,4);
-        Inventory i2= new Inventory(p2,s1,10);
-        Inventory i3 = new Inventory(p3,s1,20);
+        Product phone = new ElectronicProduct("P1", "Smartphone", 999.99, samsung);
+        Product tv = new ElectronicProduct("P2", "TV", 1500.00, samsung);
+        Product chocolate = new FoodProduct("P3", "Chocolate", 3.50, nestle);
 
-        i1.showInfo();
-        i2.showInfo();
-        i3.showInfo();
-        if (i1.getQuantity()> i2.getQuantity() && i1.getQuantity()>i3.getQuantity()){
-            System.out.println("More laptop in stock");
-        }
-        else if (i2.getQuantity()> i1.getQuantity()&& i2.getQuantity()>i3.getQuantity()){
-            System.out.println("More monitor in stock");
-        }
-        else {
-            System.out.println("More mouse in stock");
-        }
+        Inventory inventory = new Inventory();
+        inventory.addProduct(phone);
+        inventory.addProduct(tv);
+        inventory.addProduct(chocolate);
+
+        System.out.println("=== All Products ===");
+        inventory.getAllProducts().forEach(System.out::println);
+
+        System.out.println("\n=== Search by ID (P2) ===");
+        System.out.println(inventory.findById("P2"));
+
+        System.out.println("\n=== Filter by Category: Electronics ===");
+        inventory.filterByCategory("Electronics").forEach(System.out::println);
+
+        System.out.println("\n=== Sort by Price ===");
+        inventory.sortByPrice().forEach(System.out::println);
     }
 }

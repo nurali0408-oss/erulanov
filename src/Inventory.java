@@ -1,19 +1,36 @@
-public class Inventory {
-    Product product;
-    Supplier supplier;
-    int quantity;
+import java.util.*;
+import java.util.stream.Collectors;
 
-    Inventory(Product product,Supplier supplier, int quantity){
-        this.product = product;
-        this.supplier = supplier;
-        this.quantity = quantity;
+public class Inventory {
+    private List<Product> products = new ArrayList<>();
+
+    public void addProduct(Product product) {
+        products.add(product);
     }
-    int getQuantity(){
-        return quantity;
+
+    // Searching
+    public Product findById(String id) {
+        return products.stream()
+                .filter(p -> p.getId().equals(id))
+                .findFirst()
+                .orElse(null);
     }
-    void showInfo(){
-        System.out.println(product.getName() +
-                "  Supplier:" + supplier.getName() +
-                "  Quantity:" + quantity);
+
+    // Filtering
+    public List<Product> filterByCategory(String category) {
+        return products.stream()
+                .filter(p -> p.getCategory().equalsIgnoreCase(category))
+                .collect(Collectors.toList());
+    }
+
+    // Sorting
+    public List<Product> sortByPrice() {
+        return products.stream()
+                .sorted(Comparator.comparingDouble(Product::getPrice))
+                .collect(Collectors.toList());
+    }
+
+    public List<Product> getAllProducts() {
+        return products;
     }
 }
